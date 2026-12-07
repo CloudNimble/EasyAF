@@ -1,0 +1,591 @@
+---
+title: BlazorHeadlessBreakdanceTestBase
+description: "Provides a base for headless Blazor tests that maps *TRoot* as the Razor Components root."
+icon: code-branch
+sidebarTitle: BlazorHeadlessBreakdanceTestBase
+keywords: ['BlazorHeadlessBreakdanceTestBase', 'CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase<TRoot>', 'CloudNimble.Breakdance.Blazor.Headless', 'class', 'CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase']
+---
+
+## Definition
+
+**Assembly:** CloudNimble.Breakdance.Blazor.Headless.dll
+
+**Namespace:** CloudNimble.Breakdance.Blazor.Headless
+
+**Inheritance:** CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase
+
+## Syntax
+
+```csharp
+CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase<TRoot>
+```
+
+## Summary
+
+Provides a base for headless Blazor tests that maps *TRoot* as the Razor Components root.
+
+## Type Parameters
+
+- `TRoot` - The root component, typically the `App` of the app or the test project.
+
+## Examples
+
+```csharp
+public class HomeTests : BlazorHeadlessBreakdanceTestBase<App> { }
+```
+
+## Constructors
+
+### <Icon icon="hammer" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> .ctor
+
+Initializes a new instance of the `BlazorHeadlessBreakdanceTestBase`1` class and registers *TRoot* as the root component.
+
+#### Syntax
+
+```csharp
+public BlazorHeadlessBreakdanceTestBase()
+```
+
+### <Icon icon="hammer" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> .ctor <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Initializes a new instance of the [BlazorHeadlessBreakdanceTestBase](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase) class with [BlazorHeadlessBreakdanceTestBase.Mode](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#mode) set to [InteractiveMode.Server](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/InteractiveMode).
+
+#### Syntax
+
+```csharp
+public BlazorHeadlessBreakdanceTestBase()
+```
+
+## Properties
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> Circuit <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets the fluent assertions for circuit openings and inbound hub activity.
+
+#### Syntax
+
+```csharp
+public CloudNimble.Breakdance.Blazor.Headless.CircuitAssertions Circuit { get; }
+```
+
+#### Property Value
+
+Type: `CloudNimble.Breakdance.Blazor.Headless.CircuitAssertions`
+The assertions over [BlazorHeadlessBreakdanceTestBase.CircuitProbe](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#circuitprobe).
+
+#### Remarks
+
+They apply to [InteractiveMode.Server](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/InteractiveMode) and to the first, uncached visit in [InteractiveMode.Auto](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/InteractiveMode).
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> CircuitProbe <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets the raw circuit counters.
+
+#### Syntax
+
+```csharp
+public CloudNimble.Breakdance.Blazor.Headless.CircuitProbe CircuitProbe { get; }
+```
+
+#### Property Value
+
+Type: `CloudNimble.Breakdance.Blazor.Headless.CircuitProbe`
+The probe that the host's circuit handler records on.
+
+#### Remarks
+
+For assertions, prefer [BlazorHeadlessBreakdanceTestBase.Circuit](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#circuit).
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> CircuitReadyMaxPumps <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets or sets the maximum number of pumps to wait for a circuit.
+
+#### Syntax
+
+```csharp
+internal int CircuitReadyMaxPumps { get; set; }
+```
+
+#### Property Value
+
+Type: `int`
+The maximum number of pumps. The default is 120.
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> CircuitReadyMinimumInbound <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets or sets the number of inbound hub activities required, after the first navigation, before a circuit counts as ready.
+
+#### Syntax
+
+```csharp
+internal int CircuitReadyMinimumInbound { get; set; }
+```
+
+#### Property Value
+
+Type: `int`
+The minimum number of inbound activities. The default is 4.
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> CircuitSettlePumps <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets or sets the number of pumps to wait after a circuit opens, so its `setListener` batches can apply.
+
+#### Syntax
+
+```csharp
+internal int CircuitSettlePumps { get; set; }
+```
+
+#### Property Value
+
+Type: `int`
+The number of pumps. The default is 20.
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> HeadlessOptions <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets the options the root `App` component reads to choose its `@rendermode`.
+
+#### Syntax
+
+```csharp
+public CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessOptions HeadlessOptions { get; }
+```
+
+#### Property Value
+
+Type: `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessOptions`
+The options, registered as a singleton on the host.
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> Mode <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets or sets the interactive runtime the document uses.
+
+#### Syntax
+
+```csharp
+public CloudNimble.Breakdance.Blazor.Headless.InteractiveMode Mode { get; set; }
+```
+
+#### Property Value
+
+Type: `CloudNimble.Breakdance.Blazor.Headless.InteractiveMode`
+One of the enumeration values that specifies the runtime. The default is [InteractiveMode.Server](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/InteractiveMode).
+
+#### Remarks
+
+Prefer [BlazorHeadlessBreakdanceTestBase.UseClientAssembly](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#useclientassembly) to setting this directly.
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> RootComponentType <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets the Razor Components root mapped on the Kestrel host.
+
+#### Syntax
+
+```csharp
+internal System.Type RootComponentType { get; }
+```
+
+#### Property Value
+
+Type: `System.Type?`
+The root component type, or [`null`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null) until [BlazorHeadlessBreakdanceTestBase.UseRootComponent](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#userootcomponent) is called.
+
+### <Icon icon="tag" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> WasmReadyMaxPumps <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Gets or sets the maximum number of pumps to wait for WebAssembly to become interactive.
+
+#### Syntax
+
+```csharp
+internal int WasmReadyMaxPumps { get; set; }
+```
+
+#### Property Value
+
+Type: `int`
+The maximum number of pumps. The default is 240.
+
+## Methods
+
+### <Icon icon="code-merge" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> AfterPageActionAsync <Badge color="blue">Override</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+#### Syntax
+
+```csharp
+protected override System.Threading.Tasks.Task AfterPageActionAsync(System.Threading.CancellationToken cancellationToken)
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cancellationToken` | `System.Threading.CancellationToken` | - |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task`
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> IsWebAssemblyInteractiveAsync <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Asynchronously determines whether the page's renderer probe reports interactive WebAssembly.
+
+#### Syntax
+
+```csharp
+internal System.Threading.Tasks.Task<bool> IsWebAssemblyInteractiveAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cancellationToken` | `System.Threading.CancellationToken` | The token to monitor for cancellation requests. |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task<bool>`
+A task object that, when awaited, produces [`true`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool) if an interactive `[data-renderer]` element reports WebAssembly; otherwise, [`false`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool).
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> MapRoot <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Maps *TRoot* with the render modes that [BlazorHeadlessBreakdanceTestBase.Mode](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#mode) needs, plus the client assembly when one is registered.
+
+#### Syntax
+
+```csharp
+internal void MapRoot<TRoot>(Microsoft.AspNetCore.Builder.WebApplication application) where TRoot : Microsoft.AspNetCore.Components.IComponent
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `application` | `Microsoft.AspNetCore.Builder.WebApplication` | The application to map the component on. |
+
+#### Type Parameters
+
+- `TRoot` - The root component to map.
+
+### <Icon icon="code-merge" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> OnConfiguringApp <Badge color="blue">Override</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+#### Syntax
+
+```csharp
+protected override void OnConfiguringApp(Microsoft.AspNetCore.Builder.WebApplication application)
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `application` | `Microsoft.AspNetCore.Builder.WebApplication` | - |
+
+### <Icon icon="code-merge" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> OnConfiguringHost <Badge color="blue">Override</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+#### Syntax
+
+```csharp
+protected override void OnConfiguringHost(Microsoft.AspNetCore.Builder.WebApplicationBuilder builder)
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `builder` | `Microsoft.AspNetCore.Builder.WebApplicationBuilder` | - |
+
+### <Icon icon="code-merge" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> OnNavigatedAsync <Badge color="blue">Override</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+#### Syntax
+
+```csharp
+protected override System.Threading.Tasks.Task OnNavigatedAsync(System.Threading.CancellationToken cancellationToken)
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cancellationToken` | `System.Threading.CancellationToken` | - |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task`
+
+### <Icon icon="code-merge" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> OnNavigationStarting <Badge color="blue">Override</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+#### Syntax
+
+```csharp
+protected override void OnNavigationStarting()
+```
+
+### <Icon icon="code-merge" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> OnPageActionStarting <Badge color="blue">Override</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+#### Syntax
+
+```csharp
+protected override void OnPageActionStarting()
+```
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> ReadRendererAsync <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Asynchronously reads the text of the page's first `[data-renderer]` probe element.
+
+#### Syntax
+
+```csharp
+internal System.Threading.Tasks.Task<string> ReadRendererAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cancellationToken` | `System.Threading.CancellationToken` | The token to monitor for cancellation requests. |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task<string>`
+A task object that, when awaited, produces the probe text, or an empty string if the page has no probe.
+
+### <Icon icon="code-merge" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> TypeAsync <Badge color="blue">Override</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+#### Syntax
+
+```csharp
+public override System.Threading.Tasks.Task TypeAsync(string selector, string text, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `selector` | `string` | - |
+| `text` | `string` | - |
+| `cancellationToken` | `System.Threading.CancellationToken` | - |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task`
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> UseClientAssembly <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Registers the Blazor client assembly and selects the interactive runtime.
+
+#### Syntax
+
+```csharp
+public void UseClientAssembly<TClient>(CloudNimble.Breakdance.Blazor.Headless.InteractiveMode mode) where TClient : class
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `mode` | `CloudNimble.Breakdance.Blazor.Headless.InteractiveMode` | One of the enumeration values that specifies the runtime to enable. |
+
+#### Type Parameters
+
+- `TClient` - A public type from the client assembly, typically `_Imports`.
+
+#### Remarks
+
+Required for [InteractiveMode.WebAssembly](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/InteractiveMode) and [InteractiveMode.Auto](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/InteractiveMode). For [InteractiveMode.Server](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/InteractiveMode),
+call it only when pages live in the client project. Call it before setup.
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> UseRootComponent <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Sets the Razor Components root, the HTML shell, that the Kestrel host maps, and names the host application after its assembly.
+
+#### Syntax
+
+```csharp
+public void UseRootComponent<TRoot>() where TRoot : Microsoft.AspNetCore.Components.IComponent
+```
+
+#### Type Parameters
+
+- `TRoot` - The root component, typically `App`.
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> WaitForAutoAsync <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Asynchronously waits until an [InteractiveMode.Auto](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/InteractiveMode) page is ready: a circuit is open, or the page reports interactive WebAssembly.
+
+#### Syntax
+
+```csharp
+internal System.Threading.Tasks.Task WaitForAutoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cancellationToken` | `System.Threading.CancellationToken` | The token to monitor for cancellation requests. |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task`
+A task that completes when the page is interactive.
+
+#### Exceptions
+
+| Exception | Description |
+|-----------|-------------|
+| `InvalidOperationException` | The page does not become interactive within [BlazorHeadlessBreakdanceTestBase.WasmReadyMaxPumps](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#wasmreadymaxpumps) pumps, or Starling cannot start the WebAssembly runtime. |
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> WaitForCircuitAsync <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Asynchronously pumps the page until a circuit beyond the first *previousOpened* is open and its listeners have been applied.
+
+#### Syntax
+
+```csharp
+internal System.Threading.Tasks.Task WaitForCircuitAsync(int previousOpened, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `previousOpened` | `int` | The number of circuits that were open before the action being waited on. |
+| `cancellationToken` | `System.Threading.CancellationToken` | The token to monitor for cancellation requests. |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task`
+A task that completes when the circuit is ready.
+
+#### Exceptions
+
+| Exception | Description |
+|-----------|-------------|
+| `InvalidOperationException` | The circuit is not ready within [BlazorHeadlessBreakdanceTestBase.CircuitReadyMaxPumps](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#circuitreadymaxpumps) pumps. |
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> WaitForWebAssemblyAsync <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Asynchronously waits until the page's renderer probe reports interactive WebAssembly.
+
+#### Syntax
+
+```csharp
+internal System.Threading.Tasks.Task WaitForWebAssemblyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cancellationToken` | `System.Threading.CancellationToken` | The token to monitor for cancellation requests. |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task`
+A task that completes when the page is interactive.
+
+#### Exceptions
+
+| Exception | Description |
+|-----------|-------------|
+| `InvalidOperationException` | The page does not become interactive within [BlazorHeadlessBreakdanceTestBase.WasmReadyMaxPumps](/breakdance/api-reference/CloudNimble/Breakdance/Blazor/Headless/BlazorHeadlessBreakdanceTestBase#wasmreadymaxpumps) pumps, or Starling cannot start the WebAssembly runtime. |
+
+### <Icon icon="function" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> WaitUntilInteractiveAsync <Badge color="gray">Inherited</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+Asynchronously pumps the page until the selected runtime has attached its document event listeners.
+
+#### Syntax
+
+```csharp
+public System.Threading.Tasks.Task WaitUntilInteractiveAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cancellationToken` | `System.Threading.CancellationToken` | The token to monitor for cancellation requests. |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task`
+A task that completes when the page is interactive.
+
+#### Exceptions
+
+| Exception | Description |
+|-----------|-------------|
+| `InvalidOperationException` | The runtime does not become interactive within the pump limit, or Starling cannot start the WebAssembly runtime. |
+
+### <Icon icon="code-merge" iconType="duotone" color="#419AC5" size={24} className="mr-2" /> WaitUntilReadyAsync <Badge color="blue">Override</Badge>
+
+<Note>Inherited from `CloudNimble.Breakdance.Blazor.Headless.BlazorHeadlessBreakdanceTestBase`</Note>
+
+#### Syntax
+
+```csharp
+protected override System.Threading.Tasks.Task WaitUntilReadyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+```
+
+#### Parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cancellationToken` | `System.Threading.CancellationToken` | - |
+
+#### Returns
+
+Type: `System.Threading.Tasks.Task`
+

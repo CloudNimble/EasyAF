@@ -6,17 +6,30 @@ mode: wide
 keywords: ['CloudNimble.Breakdance.DotHttp', 'namespace', 'DotHttpAssertionException', 'DotHttpAssertions', 'DotHttpFileParser', 'DotHttpTestBase', 'EnvironmentLoader', 'ResponseCapture', 'VariableResolver']
 ---
 
+## Summary
+
+`CloudNimble.Breakdance.DotHttp` runs API tests written in Visual Studio's `.http` file format. `DotHttpFileParser`
+reads requests, variables, and environments; `DotHttpTestBase` sends them, chains responses into later requests, and
+`DotHttpAssertions` checks the results. A source generator turns `.http` files into tests and reports mistakes in them
+at build time. See [Request snapshots](/breakdance/guides/web/snapshots/requests).
+
+&lt;Note&gt;
+  `.http` file diagnostics use the `BREAK4xxx` ids in the `Breakdance.Http` category. `DOTHTTP001` through `DOTHTTP005`
+  are retired: update `NoWarn`, `.editorconfig`, and `#pragma` entries to the new ids listed in
+  [HTTP files](/breakdance/breakdance-diagnostics#http-files).
+&lt;/Note&gt;
+
 ## Types
 
 ### <Icon icon="file-brackets-curly" iconType="duotone" color="#419AC5" size={24} style={{ paddingRight: '8px' }} /> Classes
 
 | Name | Summary |
 | ---- | ------- |
-| [DotHttpAssertionException](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpAssertionException) | Exception thrown when a DotHttp assertion fails. |
-| [DotHttpAssertions](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpAssertions) | Provides smart assertion helpers for HTTP responses that go beyond simple status code checking. |
-| [DotHttpFileParser](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpFileParser) | Parses .http files into structured [DotHttpFile](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/Models/DotHttpFile) objects. |
-| [DotHttpTestBase](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpTestBase) | Base class for generated .http file tests. Provides HTTP client management,               variable resolution, and response capture for request chaining. |
-| [EnvironmentLoader](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/EnvironmentLoader) | Loads and parses http-client.env.json environment files. |
-| [ResponseCapture](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/ResponseCapture) | Captures HTTP responses from named requests for use in request chaining. |
-| [VariableResolver](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/VariableResolver) | Resolves `{{variable}}` placeholders in .http file content. |
+| [DotHttpAssertionException](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpAssertionException) | The exception that is thrown when an HTTP response fails a [DotHttpAssertions](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpAssertions) check. |
+| [DotHttpAssertions](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpAssertions) | Provides assertions for HTTP responses that check more than the status code. This class cannot be inherited. |
+| [DotHttpFileParser](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpFileParser) | Parses the text of a .http file into a [DotHttpFile](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/Models/DotHttpFile). This class cannot be inherited. |
+| [DotHttpTestBase](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/DotHttpTestBase) | Defines the core behavior of tests generated from .http files and provides a base for them: the HTTP client,  variable resolution, and the response capture that request chaining needs. |
+| [EnvironmentLoader](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/EnvironmentLoader) | Provides methods that load `http-client.env.json` files and resolve their variables for an environment. |
+| [ResponseCapture](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/ResponseCapture) | Stores the responses of named requests and resolves the references that chained requests make to them.  This class cannot be inherited. |
+| [VariableResolver](/breakdance/api-reference/CloudNimble/Breakdance/DotHttp/VariableResolver) | Substitutes `{{variable}}` references in .http file text. This class cannot be inherited. |
 
