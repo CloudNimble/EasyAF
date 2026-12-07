@@ -1121,7 +1121,6 @@
               "breakdance/index",
               "breakdance/why-breakdance",
               "breakdance/quickstart",
-              "breakdance/breakdance-diagnostics",
               "breakdance/changelog"
             ]
           },
@@ -1133,6 +1132,7 @@
               "breakdance/guides/baselines",
               "breakdance/guides/test-context",
               "breakdance/guides/roslyn",
+              "breakdance/guides/analyzers",
               {
                 "group": "Cloud",
                 "icon": "cloud",
