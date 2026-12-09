@@ -13,7 +13,7 @@ You already have a working ASP.NET Core pipeline: routing, authentication, OData
 
 [`DualHttpContextAccessor`](/api-reference/CloudNimble/EasyAF/Http/DualHttpContextAccessor) is an [`IHttpContextAccessor`](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.http.ihttpcontextaccessor). It keeps two contexts on one execution: the **outer** request the host received, and an **inner** `HttpContext` you build and run through the pipeline you already have. `Start` and `End` turn a key: they rotate the inner context into the slot everyone reads, then rotate the outer context back. Existing services keep working because they already ask for `IHttpContextAccessor`. The inner call is `await pipeline(inner)` on the captured `RequestDelegate` — a second `HttpContext` on the host that is already running.
 
-EasyAF extracted this from [OData MCP](https://ai.easyaf.dev), where an MCP HTTP request has to execute OData URLs against the same app. The MCP type is `McpHttpContextAccessor`; `DualHttpContextAccessor` is the reusable version.
+EasyAF extracted this from [OData MCP](https://si.nimbleapps.cloud), where an MCP HTTP request has to execute OData URLs against the same app. The MCP type is `McpHttpContextAccessor`; `DualHttpContextAccessor` is the reusable version.
 
 ## Why the built-in accessor cannot wrap a request
 
@@ -302,4 +302,4 @@ The `IStartupFilter` must be in DI before `Build()`. Flip the enabled flag in yo
 
 - [`DualHttpContextAccessor`](/api-reference/CloudNimble/EasyAF/Http/DualHttpContextAccessor) — `Active` / `Outer` / `Inner`, `Start`, `End`
 - [`InnerHttpContext`](/api-reference/CloudNimble/EasyAF/Http/InnerHttpContext) — `CopyFromOuter`, `ConfigureRequest`, `SkippedRequestHeaders`
-- [Build For AI](https://ai.easyaf.dev) — OData MCP, the production wrap this pattern came from
+- [Build For SI](https://si.nimbleapps.cloud) — OData MCP, the production wrap this pattern came from
